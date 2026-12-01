@@ -47,3 +47,4 @@ def search_element(event):
     result.innerHTML = funcs[found](s, info)
 
 # https://docs.pyscript.net/2026.6.1/api/events/ (line 35)
+# https://www.geeksforgeeks.org/python/python-return-statement/ (lines 25, 33)
