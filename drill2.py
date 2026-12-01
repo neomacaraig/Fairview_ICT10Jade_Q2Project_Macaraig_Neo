@@ -28,5 +28,5 @@ def add_member(event):
 
     display(HTML(output_text), target="output1", append=False)
 
-# https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter04.01-If-Else-Statements.html (line 17 )
+# https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter04.01-If-Else-Statements.html (line 17)
 # https://www.geeksforgeeks.org/python/python-return-statement/ (line 18)
