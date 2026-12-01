@@ -1,48 +1,42 @@
 from pyscript import document
-from pyodide.ffi import create_proxy
 
 cards = [
-    ("#card-drill2", "sets"),
-    ("#card-sw1", "sets"),
-    ("#card-skillstest", "dicts"),
-    ("#card-creator", "about"),
+    ("card-drill2", "sets"),
+    ("card-sw1", "sets"),
+    ("card-skillstest", "dicts"),
+    ("card-creator", "about"),
 ]
 
-def filter_cards(filter_type):
-    for card_id, category in cards:
-        card = document.querySelector(card_id)
-        if card:
-            if filter_type == "all" or category == filter_type:
-                card.style.display = ""
-            else:
-                card.style.display = "none"
+buttons = {
+    "all": "btn-all",
+    "sets": "btn-sets",
+    "dicts": "btn-dicts",
+    "about": "btn-about",
+}
 
-def set_active_button(active_id):
-    for btn_id in ["#btn-all", "#btn-sets", "#btn-dicts", "#btn-about"]:
-        btn = document.querySelector(btn_id)
+def filter_cards(event=None, category="all"):
+    for card_id, card_category in cards:
+        card = document.getElementById(card_id)
+        if card:
+            show = category == "all" or card_category == category
+            card.style.display = "" if show else "none"
+
+    for cat, btn_id in buttons.items():
+        btn = document.getElementById(btn_id)
         if btn:
-            if btn_id == active_id:
+            if cat == category:
                 btn.classList.add("active")
             else:
                 btn.classList.remove("active")
 
-def on_all(event):
-    set_active_button("#btn-all")
-    filter_cards("all")
+def show_all(event):
+    filter_cards(category="all")
 
-def on_sets(event):
-    set_active_button("#btn-sets")
-    filter_cards("sets")
+def show_sets(event):
+    filter_cards(category="sets")
 
-def on_dicts(event):
-    set_active_button("#btn-dicts")
-    filter_cards("dicts")
+def show_dicts(event):
+    filter_cards(category="dicts")
 
-def on_about(event):
-    set_active_button("#btn-about")
-    filter_cards("about")
-
-document.querySelector("#btn-all").addEventListener("click", create_proxy(on_all))
-document.querySelector("#btn-sets").addEventListener("click", create_proxy(on_sets))
-document.querySelector("#btn-dicts").addEventListener("click", create_proxy(on_dicts))
-document.querySelector("#btn-about").addEventListener("click", create_proxy(on_about))
+def show_about(event):
+    filter_cards(category="about")

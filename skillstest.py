@@ -34,8 +34,8 @@ def make_error_html(symbol, data):
 
 @when("click", "#searchBtn")
 def search_element(event):
-    s = document.querySelector("#symbolInput").value.strip().capitalize()
-    box = document.querySelector("#resultContainer")
+    s = document.getElementById("symbolInput").value.strip().capitalize()
+    result = document.getElementById("resultContainer")
 
     found = s in non_metals
     info = non_metals.get(s, {"name": "", "atomic_number": "", "atomic_mass": ""})
@@ -43,5 +43,7 @@ def search_element(event):
     funcs = {True: make_success_html, False: make_error_html}
     styles = {True: "result-card show success", False: "result-card show error"}
 
-    box.className = styles[found]
-    box.innerHTML = funcs[found](s, info)
+    result.className = styles[found]
+    result.innerHTML = funcs[found](s, info)
+
+# https://docs.pyscript.net/2026.6.1/api/events/ (line 34 - @when decorator)

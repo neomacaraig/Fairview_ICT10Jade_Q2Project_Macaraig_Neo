@@ -27,3 +27,6 @@ def add_member(event):
     output_text = f"<b>Total Members: {total}</b><br><ul style='text-align: left; margin: 10px 0 0 0; padding-left: 20px;'><li>{members_list}</li></ul>"
 
     display(HTML(output_text), target="output1", append=False)
+
+# https://pythonnumericalmethods.studentorg.berkeley.edu/notebooks/chapter04.01-If-Else-Statements.html (line 17 )
+# https://www.geeksforgeeks.org/python/python-return-statement/ (line 18)
